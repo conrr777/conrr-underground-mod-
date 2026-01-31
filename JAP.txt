@@ -1,1606 +1,1520 @@
-# befriend
-# conquer
-# antagonize
-# build_ship
-# build_army
-# unit_ratio
-# build_building
-# research_tech
-# garrison
-# protect
-# influence
-
-JAP_stock_up_on_trains_before_china = {
-	allowed = {
-		original_tag = JAP
-	}
-
-	enable = {
-		has_war = no
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = min_wanted_supply_trains
-		value = 100
-	}
-}
-
-less_trucks_4_u_JAP = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		date < 1940.6.1
-	}
-	abort = {
-		date > 1940.6.1
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = infantry
-		value = 80
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = garrison
-		value = 12
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = motorized
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = cavalry
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = mountaineers
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = infantry
-		value = 100
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = fighter
-		value = 20
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = cas
-		value = 10
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = tactical_bomber
-		value = 10
-	}
-	# ai_strategy = {
-	# 	type = equipment_variant_production_factor
-	# 	id = flying_boat_equipment
-	# 	value = -50
-	# }
-	# ai_strategy = {
-	# 	type = equipment_production_factor
-	# 	id = cv_CAS
-	# 	value = -500
-	# }
-	# ai_strategy = {
-	# 	type = equipment_variant_production_factor
-	# 	id = cv_CAS_equipment
-	# 	value = -1000
-	# 	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = pack_artillery_equipment
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = pack_artillery_equipment_1
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = pack_artillery_equipment_2
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = heavy_artillery_equipment
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = heavy_artillery_equipment_1
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = heavy_artillery_equipment_2
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = heavy_artillery_equipment_3
-		value = -1000
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = cv_CAS_equipment_1
-		value = -500
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = cv_CAS_equipment_2
-		value = -500
-	}
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = cv_CAS_equipment_3
-		value = -500
-	}
-	# ai_strategy = {
-	# 	type = equipment_variant_production_factor
-	# 	id = flying_boat_equipment_3
-	# 	value = -500
-	# }
-	# ai_strategy = {
-	# 	type = equipment_variant_production_factor
-	# 	id = flying_boat_equipment_2
-	# 	value = -500
-	# }
-	# ai_strategy = {
-	# 	type = equipment_variant_production_factor
-	# 	id = flying_boat_equipment_1
-	# 	value = -500
-	# }
-	ai_strategy = {
-		type = equipment_production_factor
-		id = strategic_bomber
-		value = -50
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = infantry
-		value = 5 #10 to 5
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 20 #From 40 to 20
-	}
-	#	ai_strategy = {
-	#	type = equipment_production_min_factories
-	#	id = artillery
-	#	value = 5
-	#}
-}
-
-JAP_build_some_factories_jeez = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		date > 1939.1.2
-	}
-	abort = {
-		OR = {
-			num_of_military_factories > 50
-			CHI = { is_subject_of = JAP }
+characters={
+	JAP_kyuichi_tokuda={
+		name=JAP_kyuichi_tokuda
+		portraits={
+			civilian={
+				large="GFX_Portrait_kyuichi_tokuda"
+			}
+		}
+		country_leader={
+			ideology=marxism
+			expire="1989.1.1.1"
+			id=-1
 		}
 	}
 
-	ai_strategy = {
-		type = role_ratio
-		id = infantry
-		value = 80
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = garrison
-		value = 12
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = motorized
-		value = -80
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = armor
-		value = -10
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = armor
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = cavalry
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = mountaineers
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = infantry
-		value = 100
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = fighter
-		value = 20
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = infantry
-		value = 5 #10 to 5
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 20 #From 40 to 20
-	}
-
-	ai_strategy = {
-		type = equipment_variant_production_factor
-		id = jap_light_tank_chassis_t95
-		value = 1
-	}
-
-	#ai_strategy = {
-	#	type = equipment_production_min_factories
-	#	id = artillery
-	#	value = 5
-	#}
-
-	ai_strategy = {
-		type = added_military_to_civilian_factory_ratio
-		value = 15
-	}
-}
-
-JAP_glorious_nippon_steel_has_triumphed = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		OR = {
-			num_of_military_factories > 50
-			CHI = { is_subject_of = JAP }
+	JAP_tetsu_katayama={
+		name=JAP_tetsu_katayama
+		portraits={
+			civilian={
+				large="GFX_Portrait_tetsu_katayama"
+			}
 		}
-	}
-	abort = {
-		always = no
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = infantry
-		value = 80
-	}
-
-	# Old garrison system against resistance
-	# ai_strategy = {
-	# 	type = role_ratio
-	# 	id = suppression
-	# 	value = 8
-	# }
-
-	ai_strategy = {
-		type = role_ratio
-		id = marines
-		value = 1
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = motorized
-		value = -80
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = armor
-		value = 1
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = armor
-		value = 5
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = cavalry
-		value = -80
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = mountaineers
-		value = -80
-	}
-	ai_strategy = {
-		type = template_prio
-		id = infantry
-		value = 100
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = fighter
-		value = 30
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = infantry
-		value = 4 #10 to 5
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = tactical_bomber
-		value = -80
-	}
-
-	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 20 #From 40 to 20
-	}
-
-	#ai_strategy = {
-	#	type = equipment_production_min_factories
-	#	id = artillery
-	#	value = 5
-	#}
-}
-southern_expansion = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		has_completed_focus = JAP_strike_south_doctrine
-		OR = {
-			country_exists = HOL
-			country_exists = ENG
-		}
-	}
-	abort = {
-		NOT = {
-			country_exists = HOL
-			country_exists = ENG
+		country_leader={
+			ideology=fascism_ideology
+			traits={ imperial_sanction }
+			expire="1989.1.1.1"
+			id=-1
 		}
 	}
 
-	ai_strategy = {
-		type = antagonize
-		id = "HOL"
-		value = 200
-	}
-	ai_strategy = {
-		type = antagonize
-		id = "ENG"
-		value = 100
-	}
-}
-
-#northern_expansion = {
-#	allowed = {
-#		original_tag = JAP
-#	}
-#	enable = {
-#		has_completed_focus = JAP_prepare_for_war_with_the_soviet_union
-#		country_exists = SOV
-#	}
-#	abort = {
-#		NOT = {
-#			country_exists = SOV
-#		}
-#	}
-#
-#	ai_strategy = {
-#		type = antagonize
-#		id = "SOV"
-#		value = 200
-#	}
-#}
-
-chinese_war = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		has_completed_focus = JAP_intervene_in_china
-		country_exists = CHI
-	}
-	abort = {
-		NOT = {
-			country_exists = CHI
+	JAP_tomoyuki_yamashita={
+		name=JAP_tomoyuki_yamashita
+		portraits={
+			army={
+				small="GFX_idea_tomoyuki_yamashita"
+				large=GFX_portrait_JAP_tomoyuki_yamashita
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Tomoyuki_Yamashita.dds"
+			}
 		}
-	}
 
-	ai_strategy = {
-		type = antagonize
-		id = "CHI"
-		value = 200
-	}
-}
-
-strike_usa = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		has_completed_focus = JAP_strike_south_doctrine
-		country_exists = USA
-	}
-	abort = {
-		NOT = {
-			country_exists = USA
+		corps_commander={
+			traits={ brilliant_strategist politically_connected trickster trait_engineer }
+			skill=5
+			attack_skill=2
+			defense_skill=5
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
 		}
-	}
-
-	ai_strategy = {
-		type = antagonize
-		id = "USA"
-		value = 200
-	}
-
-	# ai_strategy = {
-	# 	type = antagonize
-	# 	id = "PHI"
-	# 	value = 200
-	# }
-}
-
-# "I can run wild for six months… after that, I have no expectation of success"
-jap_hush_yamamoto_its_gonna_be_ok = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		has_completed_focus = JAP_strike_south_doctrine
-		has_war_with = USA
-	}
-
-	abort = {
-		OR = {
-			has_war_with = USA
-			NOT = {
-				country_exists = USA
+		advisor={
+			slot = theorist
+			idea_token = JAP_tomoyuki_yamashita
+			ledger = army
+			cost = 250
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				grand_battle_plan_expert 
 			}
 		}
 	}
 
-	ai_strategy = {
-		type = consider_weak
-		id = "USA"
-		value = 75
-	}
-}
-
-JAP_philippines_and_garrison = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		has_war_with = USA
-		is_historical_focus_on = yes
-		date > 1941.1.1
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = { #Take & Hold and supply DEI invasions
-		type = put_unit_buffers
-
-		# ratio of total armeis in country to be buffered
-		ratio = 0.1
-
-		# you can specify an order id. ratio of same orders ids will be share same ratio
-		#order_id = 2
-
-		# states to put garrison orders (if no state is friendly, strat is invalid)
-		states = {
-			623
-			327
-			624
-			625
-			628
-			627
+	JAP_hisaichi_terauchi={
+		name="Hisaichi Terauchi"
+		advisor={
+			slot = theorist
+			idea_token = hisaichi_terauchi
+			ledger  = army 
+				allowed  = {
+					original_tag  = JAP 
+				}
+				# research_bonus  = {
+				# 	land_doctrine  = 0.100
+				# }
+				traits  = {
+					military_theorist 
+				}
 		}
-
-		# ai areas that the orders will use these buffers in
-		area = east_indies
-
-		# by default if you have orders in target areas, the buffer will request less units.
-		# you can override this to disable the feature
-		subtract_invasions_from_need = yes
-		subtract_fronts_from_need = yes
-	}
-
-}
-
-JAP_philippines_and_garrison_prio = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		has_war_with = USA
-		date > 1941.1.1
-		date < 1944.1.1
-		is_historical_focus_on = yes
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = area_priority
-		id = just_philippines
-		value = 100
-	}
-}
-
-JAP_leave_raj_a_bit = {
-	allowed = {
-		OR = {
-			original_tag = JAP
-			original_tag = SIA
-		}
-	}
-	enable = {
-		is_historical_focus_on = yes
-		has_war_with = CHI
-		CHI = { has_capitulated = no }
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = invade
-		id = "RAJ"
-		value = -200
-	}
-}
-
-JAP_dei = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		is_historical_focus_on = yes
-		has_war_with = INS
-		# OR = {
-		# 	PHI = { has_capitulated = yes }
-		# 	date > 1942.3.1
-		# }
-		date > 1941.1.1
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = area_priority
-		id = east_indies
-		value = 220
-	}
-
-	ai_strategy = {
-		type = invade
-		id = "INS"
-		value = 120
-	}
-}
-
-jap_conserve_fuel_for_usa_fight = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		date < 1941.1.1
-		NOT = { has_war_with = USA }
-	}
-
-	abort = {
-		OR = {
-			date > 1941.1.1
-			has_war_with = USA
-		}
-	}
-
-	ai_strategy = {
-		type = naval_mission_threshold
-		id = "MISSION_CONVOY_ESCORT"
-		value = 150 #puts our threshold at 250
-	}
-}
-
-#germany_ally = {
-#	allowed = {
-#		original_tag = JAP
-#	}
-#	enable = {
-#		has_completed_focus = JAP_technological_exchange
-#		country_exists = GER
-#	}
-#	abort = {
-#		NOT = { country_exists = GER }
-#	}
-#
-#	ai_strategy = {
-#		type = befriend
-#		id = "GER"
-#		value = 200
-#	}
-#	ai_strategy = {
-#		type = alliance
-#		id = "GER"
-#		value = 200
-#	}
-#}
-
-
-JAP_template_design = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		date > 1940.1.1
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = template_prio
-		id = infantry
-		value = -10
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = motorized
-		value = 10
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = cavalry
-		value = -100
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = light_armor
-		value = -10
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = medium_armor
-		value = 40
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = modern_armor
-		value = 50
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = heavy_armor
-		value = -100
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = paratroopers
-		value = -10
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = mechanized
-		value = 10
-	}
-}
-
-
-# hey dynamic targets would be swole as f*
-# all_china_must_prosper_in_my_prosperity_sphere_SIK = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		OR = {
-# 			NOT = { country_exists = CHI }
-# 			CHI = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 		country_exists = SIK
-# 		NOT = {
-# 			SIK = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 			AND = {
-# 				OR = {
-# 					AND = {
-# 						has_global_flag = SOV_soviet_japanese_reconciliation_flag
-# 						NOT = { has_war_with = SOU }
-# 					}
-# 					has_non_aggression_pact_with = SOU
-# 					is_in_faction_with = SOU
-# 				}
-# 				SIK = {
-# 					OR = {
-# 						is_in_faction_with = SOU
-# 						is_puppet_of = SOU
-# 					}
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	abort = {
-# 		OR = {
-# 			NOT = { country_exists = SIK }
-# 			SIK = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 			AND = {
-# 				OR = {
-# 					AND = {
-# 						has_global_flag = SOV_soviet_japanese_reconciliation_flag
-# 						NOT = { has_war_with = SOU }
-# 					}
-# 					has_non_aggression_pact_with = SOU
-# 					is_in_faction_with = SOU
-# 				}
-# 				SIK = {
-# 					OR = {
-# 						is_in_faction_with = SOU
-# 						is_puppet_of = SOU
-# 					}
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = antagonize
-# 		id = "SIK"
-# 		value = 5000
-# 	}
-# }
-# all_china_must_prosper_in_my_prosperity_sphere_XSM = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		OR = {
-# 			NOT = { country_exists = CHI }
-# 			CHI = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 		country_exists = XSM
-# 		NOT = {
-# 			XSM = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	abort = {
-# 		NOT = { country_exists = XSM }
-# 		XSM = {
-# 			OR = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = antagonize
-# 		id = "XSM"
-# 		value = 5000
-# 	}
-# }
-# all_china_must_prosper_in_my_prosperity_sphere_GXC = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		OR = {
-# 			NOT = { country_exists = CHI }
-# 			CHI = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 		country_exists = GXC
-# 		NOT = {
-# 			GXC = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	abort = {
-# 		NOT = { country_exists = GXC }
-# 		GXC = {
-# 			OR = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = antagonize
-# 		id = "GXC"
-# 		value = 5000
-# 	}
-# }
-# all_china_must_prosper_in_my_prosperity_sphere_SHX = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		OR = {
-# 			NOT = { country_exists = CHI }
-# 			CHI = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 		country_exists = SHX
-# 		NOT = {
-# 			SHX = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	abort = {
-# 		NOT = { country_exists = SHX }
-# 		SHX = {
-# 			OR = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = antagonize
-# 		id = "SHX"
-# 		value = 5000
-# 	}
-# }
-# all_china_must_prosper_in_my_prosperity_sphere_YUN = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		OR = {
-# 			NOT = { country_exists = CHI }
-# 			CHI = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 		country_exists = YUN
-# 		NOT = {
-# 			YUN = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	abort = {
-# 		NOT = { country_exists = YUN }
-# 		YUN = {
-# 			OR = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = antagonize
-# 		id = "YUN"
-# 		value = 5000
-# 	}
-
-# }
-# all_china_must_prosper_in_my_prosperity_sphere_PRC = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		OR = {
-# 			NOT = { country_exists = CHI }
-# 			CHI = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 		country_exists = PRC
-# 		NOT = {
-# 			PRC = {
-# 				OR = {
-# 					is_in_faction_with = JAP
-# 					is_puppet_of = JAP
-# 				}
-# 			}
-# 		}
-# 	}
-
-# 	abort = {
-# 		NOT = { country_exists = PRC }
-# 		PRC = {
-# 			OR = {
-# 				is_in_faction_with = JAP
-# 				is_puppet_of = JAP
-# 			}
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = antagonize
-# 		id = "PRC"
-# 		value = 5000
-# 	}
-# }
-
-# jap_china_is_weak = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-
-# 	enable = {
-# 		date < 1939.10.1
-# 		NOT = { has_war_with = CHI } # only underestimate the japanese before the war
-# 	}
-
-# 	abort = {
-# 		OR = {
-# 			date > 1939.10.1
-# 			has_war_with = CHI # only underestimate the japanese before the war
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = consider_weak
-# 		id = "CHI"
-# 		value = 50
-# 	}
-# }
-
-
-jap_building_boats_is_great = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		num_of_civilian_factories_available_for_projects > 15
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = dockyard_to_military_factory_ratio
-		value = 40  #aim for a 2-1 ratio on naval factories
-	}
-}
-
-
-JAP_dont_mess_with_volunteers = { # Reverse strategy
-	reversed = yes
-
-	enable = {
-		NOT = { tag = JAP }
-		date < 1941.6.1
-		JAP = {
-			OR = {
-				has_government = fascism
-				has_government = neutrality
+		portraits={
+			army={
+				small="GFX_idea_hisaichi_terauchi"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Hisaichi_Terauchi.dds"
 			}
 		}
-
-		capital_scope = {
-			is_on_continent = europe # lets not mess with europe
+		field_marshal={
+			traits={ JAP_samurai_lineage organizer infantry_leader infantry_expert }
+			skill=5
+			attack_skill=4
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_kuniaki_koiso={
+		name="Kuniaki Koiso"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_kuniaki_koiso.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Kuniaki_Koiso.dds"
+			}
+		}
+		field_marshal={
+			traits={ JAP_samurai_lineage organizer infantry_leader infantry_expert }
+			skill=5
+			attack_skill=6
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_shunroku_hata={
+		name="Shunroku Hata"
+		advisor={
+			slot = high_command
+			idea_token = shunroku_hata
+			ledger  = army 
+				allowed  = {
+					original_tag  = JAP 
+				}
+				traits  = {
+					army_armored_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+				cost = 100
+		}
+		portraits={
+			army={
+				small="GFX_idea_shunroku_hata"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Shunroku_Hata.dds"
+			}
+		}
+		field_marshal={
+			traits={ JAP_samurai_lineage organizer trait_engineer }
+			skill=5
+			attack_skill=6
+			defense_skill=4
+			planning_skill=2
+			logistics_skill=4
+			legacy_id=-1
+		}
+	}
+	JAP_akira_muto={
+		name="Akira Muto"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_akira_muto.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Akira_Muto.dds"
+			}
+		}
+		field_marshal={
+			traits={ JAP_samurai_lineage organizer infantry_leader trait_engineer }
+			skill=5
+			attack_skill=2
+			defense_skill=5
+			planning_skill=2
+			logistics_skill=4
+			legacy_id=-1
 		}
 	}
 
-	abort = {
-		date > 1941.6.1 #lets go global later yo
-		JAP = {
-			OR = {
-				NOT = {	has_government = fascism }
-				NOT = {	has_government = neutrality }
+	JAP_kanji_ishiwara={
+		name="Kanji Ishiwara"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_kanji_ishiwara.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Kanji_Ishiwara.dds"
+			}
+		}
+		corps_commander={
+			traits={ infantry_leader skilled_staffer }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_shizuichi_tanaka={
+		name="Shizuichi Tanaka"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_shizuichi_tanaka.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Shizuichi_Tanaka.dds"
+			}
+		}
+		corps_commander={
+			traits={ commando naval_invader jungle_rat }
+			skill=5
+			attack_skill=5
+			defense_skill=4
+			planning_skill=2
+			logistics_skill=4
+			legacy_id=-1
+		}
+	}
+	JAP_yasuji_okamura={
+		name="Yasuji Okamura"
+		advisor={
+			slot = high_command
+			idea_token = yasuji_okamura
+			ledger  = army 
+				allowed  = {
+					original_tag  = JAP 
+				}
+				traits  = {
+					army_infantry_3 
+				}
+				ai_will_do  = {
+					factor  = 3.000
+					modifier  = {
+						factor  = 3.000
+						not  = {
+							JAP  = {
+								has_war_with  = USA 
+							}
+						}
+					}
+				}
+				cost = 150
+		}
+		portraits={
+			army={
+				small="GFX_idea_yasuji_okamura"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Yasuji_Okamura.dds"
+			}
+		}
+		corps_commander={
+			traits={ commando naval_invader jungle_rat }
+			skill=5
+			attack_skill=4
+			defense_skill=6
+			planning_skill=2
+			logistics_skill=4
+			legacy_id=-1
+		}
+	}
+	JAP_toshizo_nishio={
+		name="Toshizo Nishio"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_toshizo_nishio.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Toshizo_Nishio.dds"
+			}
+		}
+		corps_commander={
+			traits={ brilliant_strategist infantry_leader trait_mountaineer }
+			skill=4
+			attack_skill=5
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_rikichi_ando={
+		name="Rikichi Ando"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_rikichi_ando.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Rikichi_Ando.dds"
+			}
+		}
+		corps_commander={
+			traits={ infantry_leader urban_assault_specialist }
+			skill=4
+			attack_skill=4
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=4
+			legacy_id=-1
+		}
+	}
+	JAP_naruhiko_higashikuni={
+		name="Naruhiko Higashikuni"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_naruhiko_higashikuni.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Naruhiko_Higashikuni.dds"
+			}
+		}
+		corps_commander={
+			traits={ politically_connected JAP_samurai_lineage }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_seishiro_itagaki={
+		name="Seishiro Itagaki"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_seishiro_itagaki.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Seishiro_Itagaki.dds"
+			}
+		}
+		corps_commander={
+			traits={ inflexible_strategist trait_reckless JAP_samurai_lineage }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_takashi_sakai={
+		name="Takashi Sakai"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_takashi_sakai.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Takashi_Sakai.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_reckless infantry_officer }
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_kenji_doihara={
+		name="Kenji Doihara"
+		advisor={
+			slot = air_chief
+			idea_token = kenji_doihara
+			allowed  = {
+					original_tag  = JAP 
+				}
+				traits  = {
+					air_chief_all_weather_1 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		portraits={
+			army={
+				small="GFX_idea_kenji_doihara"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Kenji_Doihara.dds"
+			}
+		}
+		corps_commander={
+			traits={ brilliant_strategist substance_abuser infantry_leader }
+			skill=3
+			attack_skill=5
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_kenkichi_ueda={
+		name="Kenkichi Ueda"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_kenkichi_ueda.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Kenkichi_Ueda.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_engineer panzer_leader }
+			skill=5
+			attack_skill=4
+			defense_skill=4
+			planning_skill=5
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_shigeru_honjo={
+		name="Shigeru Honjo"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_shigeru_honjo.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Shigeru_Honjo.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_engineer panzer_leader naval_invader }
+			skill=4
+			attack_skill=4
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_yoshijiro_umezu={
+		name="Yoshijiro Umezu"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_yoshijiro_umezu.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Yoshijiro_Umezu.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_cautious politically_connected }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			planning_skill=1
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_otozo_yamada={
+		name="Otozo Yamada"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_otozo_yamada.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Otozo_Yamada.dds"
+			}
+		}
+		corps_commander={
+			traits={ cavalry_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=1
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_hatazo_adachi={
+		name="Hatazo Adachi"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_hatazo_adachi.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Hatazo_Adachi.dds"
+			}
+		}
+		corps_commander={
+			traits={ JAP_samurai_lineage infantry_leader trait_engineer infantry_expert }
+			skill=5 #6
+			attack_skill=6
+			defense_skill=4
+			planning_skill=4
+			logistics_skill=4
+			legacy_id=-1
+		}
+	}
+	JAP_iwane_matsui={
+		name="Iwane Matsui"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_iwane_matsui.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Iwane_Matsui.dds"
+			}
+		}
+		corps_commander={
+			traits={ old_guard trait_reckless }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=-1
+		}
+	}
+	JAP_sadao_araki={
+		name="Sadao Araki"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_sadao_araki.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Sadao_Araki.dds"
+			}
+		}
+		corps_commander={
+			traits={ JAP_samurai_lineage }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_keisuke_fujie={
+		name="Keisuke Fujie"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_keisuke_fujie.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Keisuke_Fujie.dds"
+			}
+		}
+		corps_commander={
+			traits={ politically_connected fortress_buster trait_engineer }
+			skill=3
+			attack_skill=1
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_kiichiro_higuchi={
+		name="Kiichiro Higuchi"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_kiichiro_higuchi.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Kiichiro_Higuchi.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_cautious }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=1
+			legacy_id=-1
+		}
+	}
+	JAP_masaharu_homma={
+		name="Masaharu Homma"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_masaharu_homma.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Masaharu_Homma.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_cautious media_personality }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_harukichi_hyakutake={
+		name="Harukichi Hyakutake"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_harukichi_hyakutake.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Harukichi_Hyakutake.dds"
+			}
+		}
+		corps_commander={
+			traits={ infantry_officer }
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=3
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	JAP_jo_iimura={
+		name="Jo Iimura"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_jo_iimura.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Jo_Iimura.dds"
+			}
+		}
+		corps_commander={
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	JAP_hitoshi_imamura={
+		name="Hitoshi Imamura"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_hitoshi_imamura.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Hitoshi_Imamura.dds"
+			}
+		}
+		corps_commander={
+			traits={ infantry_leader commando }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=3
+			legacy_id=-1
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_hitoshi_imamura
+			ledger = army
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				army_logistics_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+	JAP_masatane_kanda={
+		name="Masatane Kanda"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_masatane_kanda.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Masatane_Kanda.dds"
+			}
+		}
+		corps_commander={
+			traits={ trait_cautious }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+
+	JAP_isoroku_yamamoto={
+		name=JAP_isoroku_yamamoto
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_isoroku_yamamoto.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Isoroku_Yamamoto.dds"
+			}
+		}
+		
+		navy_leader={
+			traits={ bold aviation_enthusiast superior_tactician spotter air_controller flight_deck_manager }
+			skill=5
+			attack_skill=5
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+		advisor={
+			slot = theorist
+			idea_token = JAP_isoroku_yamamoto
+			ledger = navy
+			cost = 250
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				naval_aviation_pioneer 
 			}
 		}
 	}
 
-	ai_strategy = {
-		type = send_volunteers_desire
-		id = "JAP"
-		value = -500
-	}
-}
-
-JAP_naval_role_ratios_historical = {
-	allowed = {
-		has_dlc = "Man the Guns"
-		original_tag = JAP
-	}
-	enable = {
-		always = yes
-	}
-	abort = {
-		num_of_naval_factories > 60
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_capital_bb
-		value = 5
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_capital_shbb
-		value = 5
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_carrier_light
-		value = 10
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_carrier
-		value = 15
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_submarine
-		value = 50
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_screen
-		value = 110
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_escort
-		value = 30
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_cruiser_light
-		value = 35
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_cruiser_heavy
-		value = -50
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_mine_sweeper
-		value = 5
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_mine_layer
-		value = 5
-	}
-	# general building directives
-	ai_strategy = {
-		type = unit_ratio
-		id = capital_ship
-		value = 5
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = carrier
-		value = 10
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = submarine
-		value = 5
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = screen_ship
-		value = 45
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = convoy
-		value = 20
-	}
-}
-
-JAP_naval_role_ratios_historical_late = {
-	allowed = {
-		original_tag = JAP
-		has_dlc = "Man the Guns"
-	}
-	enable = {
-		num_of_naval_factories > 60
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_capital_bb
-		value = -120
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_capital_shbb
-		value = 1
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_carrier_light
-		value = 5
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_carrier
-		value = 15
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_submarine
-		value = 50
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_screen
-		value = 130
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_escort
-		value = 30
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_cruiser_light
-		value = 30
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_cruiser_heavy
-		value = 5
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_mine_sweeper
-		value = 5
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = naval_mine_layer
-		value = 5
-	}
-	# general building directives
-	ai_strategy = {
-		type = unit_ratio
-		id = capital_ship
-		value = 3
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = carrier
-		value = 4
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = submarine
-		value = 5
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = screen_ship
-		value = 60
-	}
-
-	ai_strategy = {
-		type = unit_ratio
-		id = convoy
-		value = 20
-	}
-}
-
-# jap_invasions_of_gxc_are_super_tough_and_waste_manpower = {
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-# 	enable = {
-# 		date < 1942.6.6 # if we still stuck we might need a trick
-# 	}
-
-# 	abort = {
-# 		OR = {
-# 			date > 1942.6.6
-# 			NOT = { has_war_with = CHI }
-# 		}
-# 	}
-
-# 	ai_strategy = {
-# 		type = invade
-# 		id = "GXC"
-# 		value = -500
-# 	}
-# }
-
-jap_early_invasions_are_risky_and_best_wait_for_later = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		date < 1939.2.1
-		CHI = { is_ai = yes }
-	}
-
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = invade
-		id = "CHI"
-		value = -500
-	}
-}
-
-jap_doesnt_care_about_relation = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		OR = {
-			has_war = yes
-			date < 1940.1.1
+	JAP_mineichi_koga={
+		name=JAP_mineichi_koga
+		portraits={
+			army={
+				large=GFX_portrait_JAP_mineichi_koga
+				small=GFX_portrait_JAP_mineichi_koga_small
+			}
+		}
+		navy_leader={
+			traits={ bold battleship_adherent superior_tactician spotter }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
 		}
 	}
 
-	abort = {
-		has_war = no
-		date > 1940.1.1
-	}
-
-	ai_strategy = {
-		type = pp_spend_priority
-		id = relation
-		value = -99
-	}
-}
-
-# if china has fallen and we are going for USA we will end up at war with allies suddenly while maybe bordering them,
-# but thats hard to guess for AI considering all the steps. So we warn it so it can prep vs the allies
-jap_early_part_beware_allies = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		USA = { is_in_faction = no }
-		focus_progress = {
-			focus = JAP_strike_the_west
-			progress > 0
+	JAP_kiyoshi_hasegawa={
+		name=JAP_kiyoshi_hasegawa
+		portraits={
+			army={
+				large=GFX_portrait_JAP_kiyoshi_hasegawa
+				small=GFX_portrait_JAP_kiyoshi_hasegawa_small
+			}
 		}
-		# PHI = {	is_subject_of = USA }
-		NOT = { has_war_together_with = ENG }
-	}
-
-	abort = {
-		OR = {
-			USA = { is_in_faction = yes } # they know where to stand so we can go back to regular logic
-			has_war_together_with = ENG
+		navy_leader={
+			traits={ gentlemanly }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
 		}
 	}
 
-	ai_strategy = {
-		type = prepare_for_war
-		id = "ENG"
-		value = 100
-	}
-	ai_strategy = {
-		type = prepare_for_war
-		id = "FRA"
-		value = 100
-	}
-	# ai_strategy = {
-	# 	type = prepare_for_war
-	# 	id = "PHI"
-	# 	value = 100
-	# }
-	ai_strategy = {
-		type = prepare_for_war
-		id = "USA"
-		value = 100
-	}
-	ai_strategy = {
-		type = prepare_for_war
-		id = "RAJ"
-		value = 100
-	}
-}
-
-JAP_area_priority = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		always = yes
-	}
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = area_priority
-		id = europe
-		value = 20
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = scandinavia
-		value = -30
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = north_america
-		value = 50
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = south_america
-		value = 50
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = asia
-		value = 100
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = middle_east
-		value = 30
-	}
-	ai_strategy = {
-		type = area_priority
-		id = suez
-		value = 20
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = africa
-		value = -60
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = pacific
-		value = 80
-	}
-
-	ai_strategy = {
-		type = area_priority
-		id = oceania
-		value = 80
-	}
-}
-
-JAP_USA_we_love_islands = {
-	allowed = {
-		OR = {
-			original_tag = JAP
-			original_tag = USA
+	JAP_shigeyoshi_inoue={
+		name=JAP_shigeyoshi_inoue
+		portraits={
+			army={
+				large=GFX_portrait_JAP_shigeyoshi_inoue
+				small=GFX_portrait_JAP_shigeyoshi_inoue_small
+			}
+		}
+		navy_leader={
+			traits={ navy_career_officer aviation_enthusiast }
+			skill=2
+			attack_skill=2
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
 		}
 	}
-	enable = {
-		OR = {
-			JAP = { has_war_with = USA }
-			CHI = { is_subject_of = JAP }
+	JAP_takeo_takagi={
+		name="Takeo Takagi"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_takeo_takagi.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Takeo_Takagi.dds"
+			}
+		}
+		navy_leader={
+			traits={ spotter }
+			skill=3
+			attack_skill=3
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
+	JAP_soemu_toyoda={
+		name=JAP_soemu_toyoda
+		portraits={
+			navy={
+				small="GFX_idea_soemu_toyoda"
+			}
+			army={
+				large=GFX_portrait_JAP_soemu_toyoda
+			}
+		}
+		navy_leader={
+			traits={ old_guard_navy bold ironside }
+			skill=3
+			attack_skill=5
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_soemu_toyoda
+			ledger = navy
+			allowed  = {
+				original_tag = JAP
+			}
+			traits = {
+				navy_capital_ship_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 	}
 
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = area_priority
-		id = pacific
-		value = 140
-	}
-}
-
-JAP_unit_buffer_for_home_islands_invasion_force = {
-	allowed = {
-		original_tag = JAP
-	}
-	enable = {
-		date < 1942.6.1
-	}
-
-	abort_when_not_enabled = yes
-
-	ai_strategy = {
-		type = put_unit_buffers
-
-		# ratio of total armeis in country to be buffered
-		ratio = 0.15
-
-		# you can specify an order id. ratio of same orders ids will be share same ratio
-		#order_id = 2
-
-		# states to put garrison orders (if no state is friendly, strat is invalid)
-		states = {
-			528
-			529
-			530
-			531
-			532
-			535
-			534
-			282
-			533
-			536
+	JAP_jisaburo_ozawa={
+		name=JAP_jisaburo_ozawa
+		portraits={
+			army={
+				large=GFX_portrait_JAP_jisaburo_ozawa
+				small=GFX_portrait_JAP_jisaburo_ozawa_small
+			}
 		}
+		navy_leader={
+			traits={ bold navy_career_officer aviation_enthusiast blockade_runner superior_tactician }
+			skill=5
+			attack_skill=5
+			defense_skill=3
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
 
-		# ai areas that the orders will use these buffers in
-		area = asia
+	JAP_zengo_yoshida={
+		name=JAP_zengo_yoshida
+		portraits={
+			army={
+				large=GFX_portrait_JAP_zengo_yoshida
+				small=GFX_portrait_JAP_zengo_yoshida_small
+			}
+		}
+		navy_leader={
+			traits={ old_guard_navy }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
 
-		# by default if you have orders in target areas, the buffer will request less units.
-		# you can override this to disable the feature
-		subtract_invasions_from_need = yes
-		subtract_fronts_from_need = no
+	JAP_hiroaki_abe={
+		name=JAP_hiroaki_abe
+		portraits={
+			army={
+				large=GFX_portrait_JAP_hiroaki_abe
+				small=GFX_portrait_JAP_hiroaki_abe_small
+			}
+		}
+		navy_leader={
+			traits={ battleship_adherent }
+			skill=2
+			attack_skill=3
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
+
+	JAP_tadashige_daigo={
+		name=JAP_tadashige_daigo
+		portraits={
+			army={
+				large=GFX_portrait_JAP_tadashige_daigo
+				small=GFX_portrait_JAP_tadashige_daigo_small
+			}
+		}
+		navy_leader={
+			traits={ navy_career_officer seawolf }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=0
+		}
+	}
+
+	JAP_gengo_hyakutake={
+		name=JAP_gengo_hyakutake
+		portraits={
+			army={
+				large=GFX_portrait_JAP_gengo_hyakutake
+				small=GFX_portrait_JAP_gengo_hyakutake_small
+			}
+		}
+		navy_leader={
+			traits={ gentlemanly }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
+	JAP_hirohito_emperor={
+		name="Hirohito"
+		portraits={
+			civilian={
+				large="gfx/leaders/JAP/Portrait_Japan_Hirohito.dds"
+			}
+		}
+		country_leader={
+			ideology=fascism_ideology
+			traits={ warrior_code emperor_showa imperial_sanction }
+			expire="1989.1.1.1"
+			id=700
+		}
+	}
+	JAP_nobutake_kondō={
+		name="Nobutake Kondō"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_nobutake_kondo.dds"
+			}
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Nobutake_Kondo.dds"
+			}
+		}
+		navy_leader={
+			traits={ battleship_adherent naval_lineage fly_swatter }
+			skill=3
+			attack_skill=4
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
+	JAP_takamori_kanin={
+		name="Takamori Kanin"
+		portraits={
+			civilian={
+				large="GFX_portrait_asia_generic_4"
+			}
+		}
+		country_leader={
+			ideology=socialism
+			traits={ armaments_organizer smooth_talking_charmer }
+			expire="1953.1.1.12"
+			id=-1
+		}
+	}
+	JAP_nariaki_katsu={
+		name="Nariaki Katsu"
+		portraits={
+			civilian={
+				large="GFX_portrait_asia_generic_4"
+			}
+		}
+		country_leader={
+			ideology=oligarchism
+			expire="1949.1.1.12"
+			id=-1
+		}
+	}
+	# Political Advisors
+	JAP_kingoro_hashimoto={
+		name="JAP_kingoro_hashimoto"
+		portraits={
+			army={
+				small="GFX_idea_kingoro_hashimoto"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = JAP_kingoro_hashimoto
+			allowed  = {
+				original_tag = JAP
+			}
+			available = {
+				if = {
+					limit = { has_dlc = "Man the Guns" }	
+					NOT = { has_autonomy_state = autonomy_supervised_state }
+				}
+			}
+			traits  = {
+				fascist_demagogue 
+			}
+			do_effect = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+	JAP_mitsumasa_yonai={
+		name="JAP_mitsumasa_yonai"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_2"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = JAP_mitsumasa_yonai
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				silent_workhorse 
+			}
+
+		}
+	}
+	JAP_hiroshi_oshima={
+		name="JAP_hiroshi_oshima"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_1"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = JAP_hiroshi_oshima
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				prince_of_terror 
+			}
+			ai_will_do = {
+				factor = 0.3
+			}
+		}
+	}
+	JAP_chiune_sugihara={
+		name="JAP_chiune_sugihara"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = JAP_chiune_sugihara
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				compassionate_gentleman 
+			}
+		}
+	}
+	JAP_takuo_godo={
+		name="JAP_takuo_godo"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = JAP_takuo_godo
+			allowed  = {
+				original_tag = JAP
+			}
+			available = {
+				has_completed_focus = JAP_nation_defence_state
+			}
+			traits  = {
+				war_industrialist 
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+	JAP_intelligence_advisor={
+		name="JAP_intelligence_advisor"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = JAP_intelligence_advisor
+			allowed  = {
+				original_tag = JAP
+				has_intelligence_agency = yes
+			}
+			visible = {
+				has_dlc = "La Resistance" 
+			}
+			traits  = {
+				head_of_intelligence 
+			}
+		}
+	}
+	# Army Chief
+	JAP_kanin_kotohito={
+		name="JAP_kanin_kotohito"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_asia_1"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = JAP_kanin_kotohito
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				army_chief_offensive_2
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	JAP_hajime_sugiyama={
+		name="JAP_hajime_sugiyama"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_asia_2"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = JAP_hajime_sugiyama
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				army_chief_drill_3 
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+			cost = 150
+		}
+	}
+	JAP_hideki_tojo={
+		name="JAP_hideki_tojo"
+		portraits={
+			army={
+				small="GFX_idea_hideki_tojo"
+			}
+			civilian={
+				large="gfx/leaders/JAP/Portrait_Japan_Generic_land_2.dds"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = JAP_hideki_tojo
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				army_chief_morale_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+			cost = 100
+		}
+	}
+	# Navy Chief
+	JAP_fushimi_hiroyasu={
+		name="JAP_fushimi_hiroyasu"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_3"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = JAP_fushimi_hiroyasu
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				navy_chief_naval_aviation_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0.2
+			}
+		}
+	}
+	JAP_osami_nagano={
+		name="JAP_osami_nagano"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_3"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = JAP_osami_nagano
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				navy_chief_commerce_raiding_1 
+			}
+			ai_will_do = {
+				factor = 0.2
+			}
+		}
+	}
+	JAP_shigetaro_shimada={
+		name="JAP_shigetaro_shimada"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_3"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = JAP_shigetaro_shimada
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				navy_chief_decisive_battle_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0.2
+			}
+		}
+	}	
+	# Air Chief
+	JAP_torashiro_kawabe={
+		name="JAP_torashiro_kawabe"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_3"
+			}
+		}
+		advisor={
+			slot = air_chief
+			idea_token = JAP_torashiro_kawabe
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				air_chief_night_operations_1 
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}	
+	JAP_korechika_anami={
+		name="JAP_korechika_anami"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_2"
+			}
+		}
+		advisor={
+			slot = air_chief
+			idea_token = JAP_korechika_anami
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				air_chief_ground_support_2 
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	JAP_mitsuo_fuchida={
+		name="JAP_mitsuo_fuchida"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_2"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_mitsuo_fuchida
+			ledger = air
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				air_tactical_bombing_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	# High Command
+	JAP_nishizo_tsukahara={
+		name="JAP_nishizo_tsukahara"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_3"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_nishizo_tsukahara
+			ledger = air
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				air_naval_strike_1 
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	JAP_tateo_kato={
+		name="JAP_tateo_kato"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_1"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_tateo_kato
+			ledger = air
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				air_air_combat_training_3 
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 0.8
+			}
+		}
+	}
+	JAP_matome_ugaki={
+		name="JAP_matome_ugaki"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_2"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_matome_ugaki
+			ledger = navy
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				navy_naval_air_defense_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	JAP_chuichi_nagumo={
+		name="JAP_chuichi_nagumo"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_3"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_chuichi_nagumo
+			ledger = navy
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				navy_carrier_2 
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	#Theorist
+	JAP_minoru_genda={
+		name="JAP_minoru_genda"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_asia_3"
+			}
+		}
+		advisor={
+			slot = theorist
+			ledger = navy
+			idea_token = JAP_minoru_genda
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				naval_theorist 
+			}
+		}
+	}
+	JAP_yoshitoshi_tokugawa={
+		name="JAP_yoshitoshi_tokugawa"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_4"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = JAP_yoshitoshi_tokugawa
+			ledger = air
+			cost = 250
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				assault_avaition 
+			}
+		}
+	}
+	JAP_hino_kumazo={
+		name="JAP_hino_kumazo"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_1"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = JAP_hino_kumazo
+			ledger = air
+			allowed  = {
+				original_tag = JAP
+			}
+			traits  = {
+				air_warfare_theorist 
+			}
+		}
+	}
+	JAP_yoshio_nishina={
+		name="JAP_yoshio_nishina"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_2"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = JAP_yoshio_nishina
+			allowed  = {
+				original_tag = JAP
+			}
+			research_bonus = {
+				nuclear = 0.15
+			}
+			traits  = {
+				nuclear_scientist 
+			}
+		}
+	}
+	JAP_hideo_itokawa={
+		name="JAP_hideo_itokawa"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_3"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = JAP_hideo_itokawa
+			allowed  = {
+				original_tag = JAP
+			}
+			research_bonus = {
+				rocketry = 0.15
+			}
+			traits  = {
+				rocket_scientist 
+			}
+		}
 	}
 }
-
-# JAP_hold_up_in_china = { #We got this far but there are bigger targets to worry about for a while
-# 	allowed = {
-# 		original_tag = JAP
-# 	}
-
-# 	enable = {
-# 		date > 1941.1.1
-# 		date < 1945.1.1
-# 		is_historical_focus_on = yes
-# 		CHI = { has_capitulated = no }
-
-# 		613 = { # Nanjing
-# 			is_controlled_by = JAP
-# 		}
-
-# 		OR = {
-# 			INS = { has_capitulated = no }
-# 			PHI = { has_capitulated = no }
-# 		}
-# 	}
-# 	abort_when_not_enabled = yes
-
-# 	ai_strategy = {
-# 		type = front_control
-
-# 		tag = CHI
-
-# 		ratio = 0.25
-
-# 		priority = 100
-# 		ordertype = front
-# 		execution_type = careful
-# 	}
-
-# 	ai_strategy = {
-# 		type = front_control
-
-# 		tag = GXC
-
-# 		ratio = 0.25
-
-# 		priority = 100
-# 		ordertype = front
-# 		execution_type = careful
-# 	}
-
-# 	ai_strategy = {
-# 		type = front_control
-
-# 		tag = YUN
-
-# 		ratio = 0.25
-
-# 		priority = 100
-# 		ordertype = front
-# 		execution_type = careful
-# 	}
-
-# }
